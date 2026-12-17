@@ -1,20 +1,15 @@
 # GPRI_tools
 
 Tools for turning GAMMA / GPRI-II terrestrial radar interferometry into
-**line-of-sight displacement time series on a map**.
+**line-of-sight displacement time series**.
 
-The package reads GAMMA's `.diff` / `.cc` rasters and `SLC_tab` / `itab`
-tables directly and does not need the GAMMA binaries. It also focuses the
-instrument's raw FMCW sweeps into SLCs itself (`gpri focus`, a port of GAMMA's
-`gpri2_proc.py` that reproduces its output to float32 rounding), so campaigns
-that were never processed are usable too. Everything after that — atmospheric
-screens, phase linking, network inversion, closure, geocoding, harmonic
-analysis — lives in `gpri_tools/`, with a `gpri` command line over it.
+The package can be used to read GAMMA's `.diff` / `.cc` rasters and `SLC_tab` / `itab` tables, and focus the instrument's raw FMCW sweeps into SLC images. 
+The library also provides functionality for processing these data including algorthims for atmospheric screening, phase linking, network inversion, closure, and georeferencing.
 
-**The worked example is Mount Baker**: eight GPRI-II campaigns between 2016
-and 2019, processed end to end, written up in
-[`docs/baker.md`](docs/baker.md). It is the only example here. Nothing in
-`gpri_tools/` is limited to it, though a few Baker defaults are provided by
+**The worked example is Mount Baker**: which included eight GPRI-II campaigns between 2016 and 2019, processed end to end, written up in
+[`docs/baker.md`](docs/baker.md).
+It is the only example here. 
+Nothing in `gpri_tools/` is limited to it, though a few Baker defaults are provided by
 name: `gpri focus` starts from the BakerBend recipe (`focus.baker_options`),
 and `geocode.BAKERBEND1_HEADING` is the scan heading the examples fall back
 to when a scene has none measured.
